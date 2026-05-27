@@ -1,88 +1,81 @@
-# 🏠 Real Estate Lead Conversion Analysis – Moreno Valley, CA Metro Area
+# 🏠 Real Estate Lead Conversion Modeling — Moreno Valley, CA
 
-This project simulates and analyzes user behavior on a real estate platform to predict which users are most likely to contact an agent after viewing property listings. By modeling engagement patterns such as saving, sharing, and scheduling showings, we help prioritize follow-ups and support data-driven product decisions.
-
-## 📍 Project Context
-**Metro Area:** Moreno Valley, CA  
-**Goal:** Predict agent contact likelihood based on user engagement actions and browsing patterns.  
-**Data Source:** Simulated user-session dataset with multiple cookies grouped under unique user IDs.
+> *Users who save listings are nearly 3x more likely to contact an agent, but most platforms treat every session the same. Here's how behavioral signals can change that.*
 
 ---
 
-## 🔍 Problem Statement
-Real estate platforms often capture large volumes of anonymous session data. To increase lead conversion and improve resource allocation, it's important to identify high-intent users based on their engagement behavior.
+## 📍 Project Context
+Real estate platforms generate large volumes of anonymous session data, but rarely use it to differentiate high-intent users from casual browsers. This project simulates and analyzes user behavior on a Zillow-style platform in the Moreno Valley, CA metro area to predict which users are most likely to contact an agent, thus enabling smarter lead prioritization and product decisions.
 
-We simulate and analyze user engagement metrics to:
-- Predict which users are likely to contact an agent
-- Recommend product or marketing strategies based on behavioral signals
-- Compare interpretable and complex models for stakeholder decision-making
+- **Goal:** Predict agent contact likelihood from engagement behavior
+- **Data:** Simulated dataset of ~26,000 browsing interactions, ~2,100 unique user sessions
+- **Business application:** Lead scoring, agent outreach prioritization, product feature development
+
+---
+
+## 🔍 The Business Problem
+Real estate agents have limited bandwidth. Without a lead scoring model, follow-up effort is distributed equally across all users including the majority who will never convert. Identifying high-intent users before they leave the platform reduces wasted agent time and increases the probability of capturing motivated buyers at their peak engagement moment.
 
 ---
 
 ## 🧪 Modeling Approach
-### Preprocessing
-- Grouped cookies under user IDs to mimic cross-device behavior
-- Engineered features: listings saved, shared, scheduled, session length, city viewed
-- Balanced classes using SMOTE to address contact class imbalance
 
-### Models Evaluated
-- Logistic Regression
-- Random Forest
-- Gradient Boosting Classifier
+**Preprocessing**
+- Grouped cookies under user IDs to simulate cross-device behavior
+- Engineered session-level features: listings saved, shared, scheduled, session length, distinct cities viewed
+- Applied SMOTE to address class imbalance in contact outcomes
 
-| Model               | Recall | Precision | F1 Score |
-|--------------------|--------|-----------|----------|
-| Logistic Regression| 0.85   | 0.23      | 0.36     |
-| Gradient Boosting  | 0.80   | 0.25      | 0.38     |
-| Random Forest      | 0.49   | 0.39      | 0.43     |
+**Models Evaluated**
 
----
+| Model | Recall | Precision | F1 Score |
+|-------|--------|-----------|----------|
+| Logistic Regression | 0.85 | 0.23 | 0.36 |
+| Gradient Boosting | 0.80 | 0.25 | 0.38 |
+| Random Forest | 0.49 | 0.39 | 0.43 |
 
-## ✅ Recommendation
+**Why Logistic Regression was selected**
 
-We recommend the **Logistic Regression** model due to its:
-- **High recall (0.85)**: Effectively flags potential leads for follow-up.
-- **Interpretability**: Business teams can easily understand the effect of key behaviors (e.g., saving listings) through odds ratios.
-- **Similar F1 score** to more complex models, without sacrificing explainability.
+Random Forest has the highest F1 score but the lowest recall (0.49), meaning it misses half of all high-intent users. In real estate 
+lead conversion, a missed high-intent lead (false negative) is far more costly than flagging a low-intent user for follow-up (false positive). An agent reaching out to a casual browser wastes a few minutes. Missing a buyer ready to make an offer loses a commission.
+
+Logistic Regression's 0.85 recall was the deciding factor as it correctly identifies 85% of users who will contact an agent, minimizing the higher-cost error. Its interpretability through odds ratios also enables product and marketing teams to act directly on the model's findings without requiring data-science translation.
 
 ---
 
-## 📈 Key Insights
+## 📈 Key Findings
 
-### Engagement Actions
-- Users who **save listings** are nearly **3x more likely** to contact an agent.
-- Sharing listings and scheduling showings also strongly increase conversion likelihood.
-- **Product recommendation**: Prioritize features and nudges that encourage saving and sharing.
+**Saving listings is the strongest conversion signal**
+Users who save listings are nearly **3x more likely** to contact an agent. This is the single highest-leverage behavioral signal in the dataset and a direct input for UI product decisions.
 
-### Browsing Behavior
-- Longer session lengths have a slight positive effect on contact rates.
-- Viewing **more distinct listings** is **negatively associated** with contacting agents — suggesting a need to improve listing relevance.
+**Sharing and scheduling compound the signal**
+Users who share listings or schedule showings show significantly higher contact rates. These actions represent escalating purchase intent and should trigger immediate agent outreach or retargeting.
 
-### Location Signals
-- Users viewing **Moreno Valley and Perris** listings show marginally higher contact rates.
-- These geographic signals can inform local agent allocation or city-specific campaigns.
+**More listings viewed = lower conversion**
+Viewing a high number of distinct listings is negatively associated with contacting an agent, which suggests listing fatigue or poor relevance matching. Users who can't find what they're looking for browse more and convert less. This directly motivates improving listing recommendation algorithms to surface relevant properties earlier in the session.
+
+**Geographic signals inform local strategy**
+Users viewing Moreno Valley and Perris listings show marginally higher contact rates, suggesting localized agent allocation or city-specific campaigns could improve conversion efficiency.
 
 ---
 
-## 📌 Next Steps
+## 💼 Business Recommendations
 
-- Implement UI features that encourage **saving and sharing**.
-- Monitor and A/B test listing recommendation algorithms to optimize **session quality**.
-- Leverage model outputs to segment users and trigger timely agent outreach or retargeting.
-- Continue improving model precision by tuning thresholds or using cost-sensitive learning.
+1. **Implement save-based lead scoring** — flag users who save listings as high-priority leads and trigger same-session agent outreach or retargeting; the 3x conversion lift makes this the highest ROI product change available
+
+2. **Add progressive engagement nudges** — UI prompts encouraging saves and shares convert casual browsers into trackable high-intent signals; A/B test placement and timing
+
+3. **Improve listing relevance** — the negative relationship between listings viewed and conversion rate indicates relevance failure; optimizing recommendation algorithms to reduce session browsing depth should increase overall conversion rate
+
+4. **Deploy model for agent prioritization** — use model scores to rank the follow-up queue daily, concentrating agent bandwidth on the 15% of sessions most likely to convert rather than distributing effort equally across all users
 
 ---
 
 ## 📁 File Structure
-
-```bash
-📦real-estate-contact-prediction/
+📦zillow-lead-conversion/
 ├── data/
-│   └── moval-zillow-data.csv
+│   ├── moval-zillow-data.csv
 │   └── zillow-dataset-simulation.ipynb
-├── notebooks/
+├── notebook/
 │   └── moval-zillow-lead-conversion.ipynb
-├── executive summary
-│ 
-├── README.md
-```
+├── executive-summary-zillow.pdf
+└── README.md
